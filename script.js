@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const splitSpecs = (s) => String(s || '').split(/\s*\|\s*|,\s+/).filter(Boolean);
 
     function listingCard(p, eager) {
-        const tag = p.listing_type === 'Sale' ? 'For sale' : (p.listing_type === 'Lease' ? 'For lease' : 'For rent');
+        const tag = p.listing_type === 'Sale' ? 'For sale' : 'For rent';
         // cards use the small cover thumbnail; older listings fall back to the first full photo
         const img = safeImg(p.cover_thumb || (p.images && p.images[0]));
         const specs = splitSpecs(p.property_bhk).slice(0, 4).map((s) => '<li>' + esc(s) + '</li>').join('');
@@ -589,6 +589,17 @@ document.addEventListener('DOMContentLoaded', () => {
         rentList = list.filter((p) => p.listing_type !== 'Sale');
         renderSale();
         renderRent();
+
+        // Show the listings section (and links to it) only when there is something to show
+        const has = { any: list.length > 0, sale: saleList.length > 0, rent: rentList.length > 0 };
+        const section = document.getElementById('properties');
+        const buyGroup = document.getElementById('buy-property');
+        const rentGroup = document.getElementById('rent-property');
+        if (section) section.hidden = !has.any;
+        if (buyGroup) buyGroup.hidden = !has.sale;
+        if (rentGroup) rentGroup.hidden = !has.rent;
+        document.querySelectorAll('[data-needs-listings]').forEach((el) => { el.hidden = !has[el.dataset.needsListings]; });
+
         const latest = list[0];
         const hero = document.getElementById('js-hero-listing');
         if (hero && latest) {
@@ -718,6 +729,30 @@ document.addEventListener('DOMContentLoaded', () => {
             container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     }
+
+    // Landing-page buttons: owners jump into the listing wizard with step 1 already answered,
+    // seekers jump to the enquiry form with Purchase / Rent already selected.
+    document.querySelectorAll('[data-wiz]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const radio = document.querySelector('input[name="wiz-transaction"][value="' + btn.dataset.wiz + '"]');
+            if (radio) radio.checked = true;
+            const section = document.getElementById('sell-property');
+            if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            updateWizard(2);
+            if (history.replaceState) history.replaceState(null, '', '#sell-property');
+        });
+    });
+    document.querySelectorAll('[data-enq]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const radio = document.querySelector('input[name="enq-for"][value="' + btn.dataset.enq + '"]');
+            if (radio) radio.checked = true;
+            const form = document.getElementById('js-contact-form');
+            if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (history.replaceState) history.replaceState(null, '', '#contact');
+        });
+    });
 
     function validateStep(step) {
         const panel = document.querySelector(`.wizard-panel[data-step="${step}"]`);
@@ -1002,3 +1037,230 @@ document.addEventListener('DOMContentLoaded', () => {
         'color: #a1a1aa; font-size: 14px; font-family: sans-serif;'
     );
 });
+
+// Area autocomplete built from the "Areas we work in" list.
+// Suggestions appear as you type. The buyer enquiry form allows several areas (chips);
+// the listing forms take a single location.
+document.addEventListener('DOMContentLoaded', () => {
+    const ALL = [...new Set(Array.from(document.querySelectorAll('.areas-zone li')).map((li) => li.textContent.trim()))].sort();
+    if (!ALL.length) return;
+
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const rank = (area, q) => {
+        const a = area.toLowerCase();
+        if (a.startsWith(q)) return 0;
+        if (a.split(/[\s.]+/).some((w) => w.startsWith(q))) return 1;
+        return a.includes(q) ? 2 : -1;
+    };
+    const suggest = (q, skip) => ALL
+        .map((a) => ({ a, r: rank(a, q) }))
+        .filter((x) => x.r >= 0 && !skip.includes(x.a))
+        .sort((x, y) => x.r - y.r || x.a.localeCompare(y.a))
+        .slice(0, 8)
+        .map((x) => x.a);
+    const mark = (area, q) => {
+        const i = area.toLowerCase().indexOf(q);
+        return i < 0 ? esc(area) : esc(area.slice(0, i)) + '<mark>' + esc(area.slice(i, i + q.length)) + '</mark>' + esc(area.slice(i + q.length));
+    };
+
+    // Shared dropdown behaviour. onPick(area) is called when a suggestion is chosen.
+    function bindSuggestions(input, panel, getSkip, onPick, allowCustom) {
+        let items = [];
+        let active = -1;
+        const close = () => { panel.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); };
+        const paint = () => {
+            panel.querySelectorAll('.area-option').forEach((o, i) => o.classList.toggle('is-active', i === active));
+        };
+        function update() {
+            const q = input.value.trim().toLowerCase();
+            if (!q) { close(); return; }
+            items = suggest(q, getSkip());
+            let html = items.map((a, i) =>
+                '<button type="button" role="option" class="area-option" data-i="' + i + '">' + mark(a, q) + '</button>').join('');
+            const exact = ALL.some((a) => a.toLowerCase() === q) || getSkip().some((a) => a.toLowerCase() === q);
+            if (allowCustom && !exact) {
+                html += '<button type="button" role="option" class="area-option area-option--custom" data-custom="1">Add &ldquo;' + esc(input.value.trim()) + '&rdquo;</button>';
+            }
+            if (!html) { close(); return; }
+            panel.innerHTML = html;
+            panel.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
+            active = items.length ? 0 : -1;
+            paint();
+        }
+        const pick = (el) => {
+            if (!el) return;
+            onPick(el.dataset.custom ? input.value.trim() : items[Number(el.dataset.i)]);
+            close();
+        };
+        input.addEventListener('input', update);
+        input.addEventListener('keydown', (e) => {
+            const opts = panel.querySelectorAll('.area-option');
+            if (e.key === 'ArrowDown' && !panel.hidden) { e.preventDefault(); active = Math.min(active + 1, opts.length - 1); paint(); }
+            else if (e.key === 'ArrowUp' && !panel.hidden) { e.preventDefault(); active = Math.max(active - 1, 0); paint(); }
+            else if (e.key === 'Enter' && !panel.hidden) { e.preventDefault(); pick(opts[Math.max(active, 0)]); }
+            else if (e.key === 'Escape') close();
+        });
+        panel.addEventListener('mousedown', (e) => e.preventDefault());
+        panel.addEventListener('click', (e) => pick(e.target.closest('.area-option')));
+        document.addEventListener('click', (e) => { if (!panel.contains(e.target) && e.target !== input) close(); });
+        return { close };
+    }
+
+    // 1. Multi-select: buyer enquiry form
+    const root = document.getElementById('js-area-picker');
+    const hidden = document.getElementById('enq-location');
+    if (root && hidden) {
+        const selected = [];
+        root.innerHTML =
+            '<div class="area-picker-box"><span class="area-chips"></span>' +
+            '<input type="text" id="js-area-search" class="area-search" placeholder="' + root.dataset.placeholder + '" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="js-area-panel"></div>' +
+            '<div class="area-panel" id="js-area-panel" role="listbox" aria-multiselectable="true" hidden></div>';
+        const chips = root.querySelector('.area-chips');
+        const search = root.querySelector('.area-search');
+        const panel = root.querySelector('.area-panel');
+
+        const sync = () => {
+            hidden.value = selected.join(', ');
+            chips.innerHTML = selected.map((a) =>
+                '<span class="area-chip">' + esc(a) + '<button type="button" data-remove="' + esc(a) + '" aria-label="Remove ' + esc(a) + '">&times;</button></span>').join('');
+            search.placeholder = selected.length ? 'Add another area' : root.dataset.placeholder;
+        };
+        const ac = bindSuggestions(search, panel, () => selected, (area) => {
+            if (area && !selected.includes(area)) selected.push(area);
+            search.value = '';
+            sync();
+            search.focus();
+        }, true);
+
+        search.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !search.value && selected.length) { selected.pop(); sync(); }
+        });
+        chips.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-remove]');
+            if (!b) return;
+            selected.splice(selected.indexOf(b.dataset.remove), 1);
+            sync();
+        });
+        root.querySelector('.area-picker-box').addEventListener('click', () => search.focus());
+        const form = document.getElementById('js-contact-form');
+        if (form) form.addEventListener('reset', () => { selected.length = 0; search.value = ''; sync(); ac.close(); });
+    }
+
+    // 2. Single location with autocomplete: listing forms
+    ['wiz-location', 'property-location'].forEach((id) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.removeAttribute('list');
+        input.setAttribute('role', 'combobox');
+        input.setAttribute('aria-expanded', 'false');
+        const wrap = document.createElement('div');
+        wrap.className = 'area-single';
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+        const panel = document.createElement('div');
+        panel.className = 'area-panel';
+        panel.setAttribute('role', 'listbox');
+        panel.hidden = true;
+        wrap.appendChild(panel);
+        bindSuggestions(input, panel, () => [], (area) => {
+            input.value = area + ', Bangalore';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        }, false);
+        // the pick above re-triggers 'input'; keep the panel closed afterwards
+        input.addEventListener('input', () => { if (/, Bangalore$/.test(input.value)) panel.hidden = true; });
+    });
+});
+
+// Testimonials carousel
+document.addEventListener('DOMContentLoaded', () => {
+    const root = document.getElementById('js-t-carousel');
+    if (!root) return;
+    const track = document.getElementById('js-t-track');
+    let slides = Array.from(track.children);
+    let dots = [];
+    const dotsHost = document.getElementById('js-t-dots');
+    const count = document.getElementById('js-t-count');
+    const prev = document.getElementById('js-t-prev');
+    const next = document.getElementById('js-t-next');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let timer = null;
+
+    function build() {
+        dotsHost.innerHTML = '';
+        slides = Array.from(track.children);
+        slides.forEach((slide, i) => {
+            slide.setAttribute('aria-label', (i + 1) + ' of ' + slides.length);
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 't-dot';
+            dot.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+            dot.addEventListener('click', () => { go(i); restart(); });
+            dotsHost.appendChild(dot);
+        });
+        dots = Array.from(dotsHost.children);
+    }
+
+    function go(i) {
+        index = (i + slides.length) % slides.length;
+        track.style.transform = 'translateX(-' + index * 100 + '%)';
+        slides.forEach((s, n) => { s.setAttribute('aria-hidden', n === index ? 'false' : 'true'); s.inert = n !== index; });
+        dots.forEach((d, n) => { if (n === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+        count.textContent = (index + 1) + ' / ' + slides.length;
+    }
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const start = () => { if (!reduce && slides.length > 1) timer = setInterval(() => go(index + 1), 9000); };
+    const restart = () => { stop(); start(); };
+
+    prev.addEventListener('click', () => { go(index - 1); restart(); });
+    next.addEventListener('click', () => { go(index + 1); restart(); });
+    root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { go(index - 1); restart(); }
+        if (e.key === 'ArrowRight') { go(index + 1); restart(); }
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+
+    // swipe on touch screens
+    let startX = null;
+    track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; stop(); }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+        if (startX !== null) {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        }
+        startX = null;
+        start();
+    });
+
+    build();
+    go(0);
+    start();
+
+    // Testimonials added in the admin panel replace the built-in ones
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    fetch('/api/testimonials')
+        .then((r) => r.json())
+        .then((d) => {
+            if (!d || !d.success || !Array.isArray(d.data) || !d.data.length) return;
+            track.innerHTML = d.data.map((t) => {
+                const stars = Math.min(5, Math.max(1, parseInt(t.rating, 10) || 5));
+                const initials = String(t.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+                return '<figure class="testimonial-card t-slide" role="group" aria-roledescription="slide">' +
+                    '<div class="testimonial-stars" aria-label="' + stars + ' out of 5 stars">' + '\u2605'.repeat(stars) + '</div>' +
+                    '<blockquote class="testimonial-text">\u201C' + esc(t.quote) + '\u201D</blockquote>' +
+                    '<figcaption class="testimonial-author"><span class="author-avatar" aria-hidden="true">' + esc(initials) + '</span>' +
+                    '<span class="author-info"><strong class="author-name">' + esc(t.name) + '</strong>' +
+                    (t.title ? '<span class="author-title">' + esc(t.title) + '</span>' : '') + '</span></figcaption>' +
+                    (t.tag ? '<span class="testimonial-tag">' + esc(t.tag) + '</span>' : '') + '</figure>';
+            }).join('');
+            build();
+            go(0);
+            restart();
+        })
+        .catch(() => {});
+});
+

@@ -215,7 +215,7 @@
         btn.disabled = true; btn.textContent = 'Signing in...';
         $('js-login-error').style.display = 'none';
         try {
-            const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: $('username').value.trim(), password: $('password').value }) });
+            const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('username').value.trim(), password: $('password').value }) });
             const data = await res.json().catch(() => ({}));
             if (!res.ok || !data.token) throw new Error(data.message || 'bad');
             token = data.token;
@@ -223,7 +223,7 @@
             $('js-login-form').reset();
             showApp();
         } catch (err) {
-            $('js-login-error').textContent = err.message && err.message !== 'bad' ? err.message : 'That username or password is not correct.';
+            $('js-login-error').textContent = err.message && err.message !== 'bad' ? err.message : 'That email or password is not correct.';
             $('js-login-error').style.display = 'block';
         } finally {
             btn.disabled = false; btn.textContent = 'Sign in';
@@ -242,6 +242,7 @@
         const knownL = new Set(listings.map((x) => x.id)); selectedLst = new Set([...selectedLst].filter((id) => knownL.has(id)));
         $('js-updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
         renderAll();
+        loadTestimonials();
     });
     $('js-refresh').addEventListener('click', () => { loadAll(); toast('Refreshed.'); });
     setInterval(() => { if (token && !document.hidden && !$('js-overlay').classList.contains('open') && !$('js-palette').classList.contains('open')) loadAll(); }, 90000);
@@ -661,7 +662,7 @@
         const typeOpts = (cur) => (PROPERTY_TYPES.includes(cur) || !cur ? PROPERTY_TYPES : PROPERTY_TYPES.concat([cur])).map((t) => '<option' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
         const body =
             (imgs.length ? '<div class="thumbs">' + imgs.map((u, i) => '<img src="' + esc(u) + '" alt="" data-thumb="' + l.id + '" data-idx="' + i + '" loading="lazy">').join('') + '</div>' : '') +
-            '<div class="grid-3"><label class="field">Listing type<select id="l-type">' + ['Sale', 'Rent', 'Lease'].map((t) => '<option value="' + t + '"' + ((l ? l.listing_type : 'Sale') === t ? ' selected' : '') + '>' + (t === 'Sale' ? 'For sale' : t === 'Rent' ? 'For rent' : 'For lease') + '</option>').join('') + '</select></label>' +
+            '<div class="grid-3"><label class="field">Listing type<select id="l-type">' + ['Sale', 'Rent'].map((t) => '<option value="' + t + '"' + ((l ? l.listing_type : 'Sale') === t ? ' selected' : '') + '>' + (t === 'Sale' ? 'For sale' : t === 'Rent' ? 'For rent' : 'For lease') + '</option>').join('') + '</select></label>' +
             '<label class="field">Property type<select id="l-ptype">' + typeOpts(l ? l.property_type : 'Luxury Apartment') + '</select></label>' +
             '<label class="field">Price *<input type="text" id="l-price" value="' + esc(l ? l.property_price : '') + '" placeholder="e.g. 2.4 Cr or 85,000 / month"></label></div>' +
             '<div class="grid-2"><label class="field">Property name *<input type="text" id="l-name" value="' + esc(l ? l.property_name : '') + '"></label>' +
@@ -894,6 +895,47 @@
             $('sys-status').innerHTML = '<dt>Website &amp; API</dt><dd><span class="dot bad"></span>Could not reach the server</dd>';
         }
     });
+
+
+    // ------------------------------------------------------------------ testimonials
+    let testimonials = [];
+    async function loadTestimonials() {
+        try {
+            const r = await api('/api/admin/testimonials');
+            testimonials = r.data || [];
+        } catch (e) {
+            if (e.message === 'unauthorised') return;
+            testimonials = [];
+            $('t-empty').textContent = e.message;
+            $('t-empty').hidden = false;
+            $('t-body').innerHTML = '';
+            return;
+        }
+        $('t-empty').textContent = 'No testimonials yet. The website shows its built-in testimonials until you add one here.';
+        $('t-empty').hidden = testimonials.length > 0;
+        $('t-body').innerHTML = testimonials.map((t) => {
+            const live = t.published !== false;
+            const q = String(t.quote || '');
+            return '<tr><td><strong>' + esc(t.name) + '</strong><br><span class="hint">' + esc(t.title || '') + '</span></td>' +
+                '<td style="max-width:460px">' + esc(q.length > 220 ? q.slice(0, 220) + '…' : q) + '</td>' +
+                '<td><span class="pill ' + (live ? 'pill-approved' : 'pill-pending') + '">' + (live ? 'Showing' : 'Hidden') + '</span></td>' +
+                '<td><button class="btn btn-sm" type="button" data-t-toggle="' + t.id + '" data-live="' + live + '">' + (live ? 'Hide' : 'Show') + '</button> ' +
+                '<button class="btn btn-sm btn-danger" type="button" data-t-del="' + t.id + '">Delete</button></td></tr>';
+        }).join('');
+    }
+    $('t-form').addEventListener('submit', guard(async (e) => {
+        e.preventDefault();
+        const btn = $('t-submit'); btn.disabled = true;
+        try {
+            await api('/api/admin/testimonials', { method: 'POST', body: { name: $('t-name').value, title: $('t-title').value, tag: $('t-tag').value, rating: $('t-rating').value, quote: $('t-quote').value } });
+            $('t-form').reset(); toast('Testimonial added. It is now live on the website.'); await loadTestimonials();
+        } finally { btn.disabled = false; }
+    }));
+    $('t-body').addEventListener('click', guard(async (e) => {
+        const tg = e.target.closest('[data-t-toggle]'), dl = e.target.closest('[data-t-del]');
+        if (tg) { await api('/api/admin/testimonials/' + tg.dataset.tToggle, { method: 'PATCH', body: { published: tg.dataset.live !== 'true' } }); await loadTestimonials(); }
+        else if (dl && confirm('Delete this testimonial permanently?')) { await api('/api/admin/testimonials/' + dl.dataset.tDel, { method: 'DELETE' }); toast('Testimonial deleted.'); await loadTestimonials(); }
+    }));
 
     // ------------------------------------------------------------------ go
     showApp();

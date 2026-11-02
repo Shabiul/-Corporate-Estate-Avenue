@@ -162,6 +162,29 @@ const dbHelpers = {
     return rows ? rows.length : 0;
   },
 
+  getTestimonials: async (publishedOnly) => {
+    if (!API_URL || !supabaseKey) return unavailable();
+    return apiFetch(`/testimonials?select=*&order=id.asc${publishedOnly ? '&published=eq.true' : ''}`);
+  },
+
+  saveTestimonial: async (t) => {
+    if (!API_URL || !supabaseKey) return unavailable();
+    const data = await apiFetch('/testimonials', { method: 'POST', body: JSON.stringify(t) });
+    return data?.[0]?.id;
+  },
+
+  setTestimonialPublished: async (id, published) => {
+    if (!API_URL || !supabaseKey) return unavailable();
+    await apiFetch(`/testimonials?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ published }) });
+    return 1;
+  },
+
+  deleteTestimonial: async (id) => {
+    if (!API_URL || !supabaseKey) return unavailable();
+    await apiFetch(`/testimonials?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+    return 1;
+  },
+
   deleteProperty: async (id) => {
     if (!API_URL || !supabaseKey) return unavailable();
     const rows = await apiFetch(`/properties?id=eq.${encodeURIComponent(id)}&select=images,cover_thumb`);

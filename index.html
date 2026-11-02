@@ -51,7 +51,9 @@
         "description": "Premium Property Management & Real Estate Consulting Services in Bangalore. Trusted partner for buying, selling, renting, and relocating.",
         "address": {
             "@type": "PostalAddress",
+            "streetAddress": "#7, Ground Floor, 17th Cross, Muneshwara Nagar, HSR Layout, Sector-7",
             "addressLocality": "Bangalore",
+            "postalCode": "560102",
             "addressRegion": "Karnataka",
             "addressCountry": "IN"
         },
@@ -63,8 +65,7 @@
             "availableLanguage": ["English", "Hindi", "Kannada"]
         },
         "sameAs": [
-            "https://wa.me/919880011922",
-            "https://instagram.com/corporateestateavenue"
+            "https://wa.me/919880011922"
         ],
         "foundingDate": "2018",
         "founder": {
@@ -96,8 +97,7 @@
         },
         "url": "https://corporateestateavenue.com",
         "sameAs": [
-            "https://wa.me/919880011922",
-            "https://instagram.com/corporateestateavenue"
+            "https://wa.me/919880011922"
         ]
     }
     </script>
@@ -183,7 +183,7 @@
                 "name": "How does your property management service work?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "We provide end-to-end site monitoring, periodic maintenance coordination, tenant vetting, rent collection, and legal lease administration for property owners."
+                    "text": "We provide end-to-end site monitoring, periodic maintenance coordination, tenant vetting, rent collection, and rental agreement administration for property owners."
                 }
             }
         ]
@@ -216,7 +216,7 @@
             </a>
 
             <ul class="nav-menu" id="js-nav-menu">
-                <li><a href="#properties" class="nav-link" id="link-properties">Listings</a></li>
+                <li hidden data-needs-listings="any"><a href="#properties" class="nav-link" id="link-properties">Listings</a></li>
                 <li><a href="#sell-property" class="nav-link" id="link-sell">Sell or rent out</a></li>
                 <li class="nav-item-dropdown" id="js-nav-dropdown">
                     <button type="button" class="nav-link dropdown-toggle" id="link-services" aria-haspopup="true" aria-expanded="false" aria-controls="js-services-menu">
@@ -236,7 +236,7 @@
                     </div>
                 </li>
                 <li><a href="#how-it-works" class="nav-link" id="link-how">How it works</a></li>
-                <li><a href="#about" class="nav-link" id="link-about">About Sajjad</a></li>
+                <li><a href="#about" class="nav-link" id="link-about">About Us</a></li>
                 <li><a href="#contact" class="nav-link" id="link-contact">Contact</a></li>
                 <li class="nav-menu-actions">
                     <a href="tel:+919880011922" class="btn btn-outline btn-block"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 98800 11922</a>
@@ -269,31 +269,36 @@
             <div class="hero-copy">
                 <div class="byline-chip">
                     <img src="sajjad_pasha-144.webp" alt="" width="28" height="28">
-                    <span>Sajjad Pasha · BTM Layout, Bangalore</span>
+                    <span>Sajjad Pasha · HSR Layout, Bangalore</span>
                 </div>
 
                 <h1 class="hero-title">Find the right home in Bangalore. <span>Or the right buyer for yours.</span></h1>
                 <p class="hero-sub">Buying, selling, renting and property management, handled personally by the founder from first call to registration.</p>
 
                 <p class="choice-label" id="choice-label">Which one are you?</p>
-                <!-- TODO: replace the href values with the owner / buyer-renter form URLs -->
                 <div class="choice-cards" role="group" aria-labelledby="choice-label">
-                    <a href="#" id="hero-owner-link" class="choice-card choice-card--owner">
+                    <div class="choice-card choice-card--owner">
                         <img src="prop_villa-128.webp" alt="" class="choice-thumb" width="64" height="64">
                         <span class="choice-text">
                             <strong>Property Owners</strong>
                             <span>Sell, rent out or get your property managed</span>
                         </span>
-                        <span class="choice-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
-                    </a>
-                    <a href="#" id="hero-seeker-link" class="choice-card choice-card--seeker">
+                        <span class="choice-actions">
+                            <a href="#sell-property" class="choice-btn" data-wiz="Sale">Sell</a>
+                            <a href="#sell-property" class="choice-btn" data-wiz="Rent">Rent</a>
+                        </span>
+                    </div>
+                    <div class="choice-card choice-card--seeker">
                         <img src="prop_apartment-128.webp" alt="" class="choice-thumb" width="64" height="64">
                         <span class="choice-text">
                             <strong>Property Seekers</strong>
                             <span>Buy or rent a verified home or office</span>
                         </span>
-                        <span class="choice-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
-                    </a>
+                        <span class="choice-actions">
+                            <a href="#contact" class="choice-btn" data-enq="Purchase">Buy</a>
+                            <a href="#contact" class="choice-btn" data-enq="Rent">Rent</a>
+                        </span>
+                    </div>
                 </div>
                 <p class="quick-upload-note">Already have photos ready? <a href="#" class="trigger-upload">Quick upload your property</a></p>
 
@@ -371,16 +376,24 @@
             </ul>
         </div>
         <div class="container areas">
-            <p class="areas-label">Areas we work in</p>
-            <ul class="areas-list">
-                <li>BTM Layout</li><li>Koramangala</li><li>HSR Layout</li><li>Indiranagar</li><li>Whitefield</li><li>Sarjapur Road</li><li>Electronic City</li><li>JP Nagar</li><li>Jayanagar</li><li>Bannerghatta Road</li><li>MG Road</li><li>Marathahalli</li><li>Hebbal</li><li>Yelahanka</li><li>Bellary Road</li>
+            <p class="areas-label">Areas we work in <span class="areas-count">146+ localities across Bangalore</span></p>
+            <ul class="areas-list areas-featured">
+                <li>BTM Layout</li><li>Koramangala</li><li>HSR Layout</li><li>Indiranagar</li><li>Whitefield</li><li>Sarjapur Road</li><li>Electronic City</li><li>JP Nagar</li><li>Jayanagar</li><li>Bannerghatta Road</li>
             </ul>
+            <details class="areas-all">
+                <summary>View all areas</summary>
+                <div class="areas-zone"><h4>Central Bangalore</h4><ul class="areas-list"><li>MG Road</li><li>Brigade Road</li><li>Residency Road</li><li>Richmond Road</li><li>Richmond Town</li><li>Shivajinagar</li><li>Frazer Town</li><li>Cooke Town</li><li>Cox Town</li><li>Langford Town</li><li>Lavelle Road</li><li>Ulsoor</li><li>Cunningham Road</li><li>Vasanth Nagar</li><li>Sadashivanagar</li><li>Shanthinagar</li><li>St. Marks Road</li><li>Austin Town</li><li>Benson Town</li><li>Cantonment</li><li>Wilson Garden</li><li>Seshadripuram</li><li>Gandhi Nagar</li><li>Kumara Park</li><li>Palace Road</li><li>Race Course Road</li></ul></div>
+                <div class="areas-zone"><h4>East Bangalore</h4><ul class="areas-list"><li>Indiranagar</li><li>Whitefield</li><li>Marathahalli</li><li>Domlur</li><li>CV Raman Nagar</li><li>Old Airport Road</li><li>Brookefield</li><li>KR Puram</li><li>Ramamurthy Nagar</li><li>Banaswadi</li><li>Kalyan Nagar</li><li>HRBR Layout</li><li>Kammanahalli</li><li>Varthur</li><li>Kadugodi</li><li>ITPL</li><li>Hoodi</li><li>Mahadevapura</li><li>Bellandur</li><li>Hennur Road</li><li>Thanisandra</li><li>Kaggadasapura</li><li>Munnekollal</li><li>Doddanekundi</li><li>Kundalahalli</li><li>AECS Layout</li><li>Sarjapur Road</li><li>Harlur</li><li>Haralur Road</li><li>Kasavanahalli</li><li>Carmelaram</li><li>Kudlu Gate</li><li>Hosa Road</li><li>Dommasandra</li></ul></div>
+                <div class="areas-zone"><h4>South Bangalore</h4><ul class="areas-list"><li>Koramangala</li><li>BTM Layout</li><li>HSR Layout</li><li>JP Nagar</li><li>Jayanagar</li><li>Banashankari</li><li>Basavanagudi</li><li>Bannerghatta Road</li><li>Arekere</li><li>Electronic City</li><li>Begur</li><li>Hulimavu</li><li>Gottigere</li><li>Kanakapura Road</li><li>Uttarahalli</li><li>Girinagar</li><li>Lakkasandra</li><li>Adugodi</li><li>Madiwala</li><li>Bommanahalli</li><li>Hosur Road</li><li>Silk Board</li><li>Singasandra</li><li>Parangipalya</li><li>Mico Layout</li><li>Bilekahalli</li><li>Konanakunte</li><li>Yelachenahalli</li><li>Puttenahalli</li><li>Chikkalasandra</li><li>Vasanthapura</li><li>Anjanapura</li><li>Kumaraswamy Layout</li><li>Padmanabhanagar</li><li>Hosakerehalli</li><li>Bannerghatta</li><li>Chandapura</li><li>Attibele</li></ul></div>
+                <div class="areas-zone"><h4>North Bangalore</h4><ul class="areas-list"><li>Hebbal</li><li>Yelahanka</li><li>Yelahanka New Town</li><li>RT Nagar</li><li>Sanjay Nagar</li><li>Sahakar Nagar</li><li>Vidyaranyapura</li><li>Jakkur</li><li>Devanahalli</li><li>Bagalur</li><li>Kogilu</li><li>Bellary Road</li><li>Nagawara</li><li>Manyata Tech Park</li><li>Hegde Nagar</li><li>Amruthahalli</li><li>Jalahalli</li><li>Dollars Colony</li><li>Dasarahalli</li><li>Kodigehalli</li><li>Hennur</li><li>Horamavu</li><li>Bhoopasandra</li><li>Mathikere</li></ul></div>
+                <div class="areas-zone"><h4>West Bangalore</h4><ul class="areas-list"><li>Rajajinagar</li><li>Malleswaram</li><li>Vijayanagar</li><li>Basaveshwara Nagar</li><li>Nagarbhavi</li><li>Rajarajeshwari Nagar</li><li>Kengeri</li><li>Mysore Road</li><li>Magadi Road</li><li>Chandra Layout</li><li>Srinagar</li><li>Hanumanthanagar</li><li>Kamakshipalya</li><li>Sunkadakatte</li><li>Jnanabharathi</li><li>Peenya</li><li>Yeshwanthpur</li><li>Mahalakshmi Layout</li><li>Nandini Layout</li><li>Govindaraja Nagar</li><li>Rajendra Nagar</li><li>Kathriguppe</li><li>Tumkur Road</li><li>Laggere</li></ul></div>
+            </details>
         </div>
 
     </section>
 
     <!-- 1. VERIFIED LISTINGS -->
-    <section id="properties" class="section listings">
+    <section id="properties" class="section listings" hidden>
         <div class="container">
             <div class="section-head section-head--split">
                 <div>
@@ -390,7 +403,7 @@
                 <a href="#contact" class="link-arrow">Tell us what you're looking for <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
 
-            <div id="buy-property" class="listing-group">
+            <div id="buy-property" class="listing-group" hidden>
                 <div class="listing-group-head">
                     <h3 class="listing-group-title">For sale</h3>
                     <div class="filter-tabs" id="js-bhk-filter" role="group" aria-label="Filter by bedrooms">
@@ -405,9 +418,9 @@
                 </div>
             </div>
 
-            <div id="rent-property" class="listing-group">
+            <div id="rent-property" class="listing-group" hidden>
                 <div class="listing-group-head">
-                    <h3 class="listing-group-title">For rent &amp; lease</h3>
+                    <h3 class="listing-group-title">For rent</h3>
                 </div>
                 <div class="card-row rent-grid" id="js-rent-grid">
                     
@@ -425,24 +438,40 @@
     <!-- 2. FOUNDER -->
     <section id="about" class="section founder">
         <div class="container founder-grid">
-            <div class="founder-photo">
-                <img src="sajjad_pasha-768.webp" alt="Sajjad Pasha, founder of Corporate Estate Avenue" loading="lazy" width="768" height="1024">
-            </div>
-            <div class="founder-copy">
-                <p class="kicker">About the founder</p>
-                <h2 class="section-title">You deal with the founder, not a call centre</h2>
-                <p class="founder-lede">Sajjad Pasha started Corporate Estate Avenue to bring straight dealing to Bangalore property. He still takes the calls, visits the sites and sits at the table when the deal is negotiated.</p>
-                <p>His background is in sales and client relationships, and much of his work is with expat families, multinational companies and relocation agencies who need a move handled without surprises.</p>
-                <ul class="check-list">
-                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Documents checked before listing.</strong> Titles and paperwork are verified before a property is shown to you.</span></li>
-                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Clear about costs.</strong> No hidden charges or grey areas.</span></li>
-                    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>One person, start to finish.</strong> The same person from first visit to handover, and after.</span></li>
-                </ul>
-                <p class="founder-langs">Speaks English, Hindi and Kannada.</p>
+            <div class="founder-side">
+                <div class="founder-photo">
+                    <img src="sajjad_pasha-768.webp" alt="Sajjad Pasha, founder of Corporate Estate Avenue" loading="lazy" width="768" height="1024">
+                </div>
+                <div class="founder-id">
+                    <strong>Sajjad Pasha</strong>
+                    <span>Founder, Corporate Estate Avenue</span>
+                    <span class="founder-langs">Speaks English, Hindi and Kannada</span>
+                </div>
                 <div class="btn-row">
                     <a href="tel:+919880011922" class="btn btn-primary"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 98800 11922</a>
                     <a href="https://wa.me/919880011922" target="_blank" rel="noopener noreferrer" class="btn btn-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
                 </div>
+            </div>
+            <div class="founder-copy">
+                <p class="kicker">About the founder</p>
+                <h2 class="section-title">You deal with the founder, not a call centre</h2>
+                <p class="founder-lede">It is our pleasure to introduce Corporate Estate Avenue, a boutique real estate platform specializing in the exclusive rental and sale of luxury and premium residential properties.</p>
+                <p>We understand that a premium property deserves more than just market exposure&mdash;it requires discretion, personalized attention, professional representation, and access to the right clientele. Our objective is to assist you in finding a suitable tenant or discerning buyer who truly appreciates the value and exclusivity of your property.</p>
+                <div class="expect-panel">
+                <p class="about-expect"><strong>As a valued property owner, you can expect from us:</strong></p>
+                    <ul class="check-list">
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Confidential and personalized property representation</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Carefully curated and qualified prospective clients</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Professional handling of rental and sale enquiries</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Dedicated attention throughout the transaction</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Transparent communication and ethical business practices</span></li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Premium presentation and marketing of your property</span></li>
+                    </ul>
+                </div>
+                <p>At Corporate Estate Avenue, we are committed to a strict Code of Ethics built on integrity, professionalism, confidentiality, commitment to excellence, and personalized service.</p>
+                <p>To begin, we share our Terms &amp; Conditions and Property Listing Form for your consideration. Kindly complete the required details and return a signed scanned copy, along with confirmation of the property details, so that we may proceed with listing and representing your property for rental or sale.</p>
+                <p>We would be delighted to discuss your property requirements personally and answer any questions you may have. Thank you for the opportunity to serve you.</p>
+                <p class="about-tagline">Luxury Residential Properties | Rentals &amp; Resales<br>Premium Property. Professional Representation.</p>
             </div>
         </div>
     </section>
@@ -453,34 +482,44 @@
             <div class="section-head">
                 <h2 class="section-title">What clients say</h2>
             </div>
-            <div class="testimonials-grid">
-                <figure class="testimonial-card">
+            <div class="t-carousel" id="js-t-carousel" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+                <div class="t-viewport">
+                    <div class="t-track" id="js-t-track" aria-live="off">
+                <figure class="testimonial-card t-slide" role="group" aria-roledescription="slide">
                     <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                    <blockquote class="testimonial-text">“The level of transparency and customer satisfaction provided by Corporate Estate Avenue is unmatched. They verified all titles beforehand and helped us buy our home in Whitefield with complete peace of mind.”</blockquote>
+                    <blockquote class="testimonial-text">“As a newcomer to Bangalore, that too from outside the country, I was looking for a trusted and efficient broker to find a rental home. Out of 5-6 brokers I worked with, Sajjad turned out to be the most efficient and reliable person. He&rsquo;s always available on call. He and his associates are courteous, hardworking and very sensitive to the customers&rsquo; need. Sajjad helped me in finding the right home I was looking for. He was very meticulous in screening all the legal documents and agreement terms and continued assisting me in settling even after the deal was signed and he was paid his due. I&rsquo;ll strongly recommend Sajjad to anyone expecting quality service from a broker.”</blockquote>
                     <figcaption class="testimonial-author">
-                        <span class="author-avatar" aria-hidden="true">AS</span>
-                        <span class="author-info"><strong class="author-name">Aditya Sharma</strong><span class="author-title">Executive Director, Tech Corp</span></span>
+                        <span class="author-avatar" aria-hidden="true">AB</span>
+                        <span class="author-info"><strong class="author-name">Anirban Bandyopadhyay</strong><span class="author-title">Newcomer to Bangalore</span></span>
                     </figcaption>
-                    <span class="testimonial-tag">Bought in Whitefield</span>
+                    <span class="testimonial-tag">Rented a home</span>
                 </figure>
-                <figure class="testimonial-card">
+                <figure class="testimonial-card t-slide" role="group" aria-roledescription="slide">
                     <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                    <blockquote class="testimonial-text">“Courteous, helpful, and highly professional. Relocating our office to Indiranagar was handled flawlessly from lease negotiations to documentation. Highly recommend their corporate consulting!”</blockquote>
+                    <blockquote class="testimonial-text">“It was a pleasure dealing with you in disposing off my apartment in St Johns Wood last year. Being based in Kochi, I was apprehensive that it would take multiple trips and a lot of effort. It turned out to be a dream that you could identify a suitable buyer and all the paper was done by you that I needed to make only a half day visit for registration. Truly top class service! Thanks and keep it up.”</blockquote>
                     <figcaption class="testimonial-author">
-                        <span class="author-avatar" aria-hidden="true">PN</span>
-                        <span class="author-info"><strong class="author-name">Preeti Nair</strong><span class="author-title">Operations Lead, Invenio India</span></span>
+                        <span class="author-avatar" aria-hidden="true">SM</span>
+                        <span class="author-info"><strong class="author-name">Suresh Menon</strong><span class="author-title">Kochi</span></span>
                     </figcaption>
-                    <span class="testimonial-tag">Office relocation</span>
+                    <span class="testimonial-tag">Sold in St Johns Wood</span>
                 </figure>
-                <figure class="testimonial-card">
+                <figure class="testimonial-card t-slide" role="group" aria-roledescription="slide">
                     <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                    <blockquote class="testimonial-text">“Their property management service is exceptional. As an NRI owner, their periodic monitoring reports, tenant coordination, and ethical business approach have built a highly trustworthy long-term relationship.”</blockquote>
+                    <blockquote class="testimonial-text">“My association with Sajjad was since 2013, when I decided to buy a flat at St. Johns Wood, Bangalore. He always gave me the right advice at the right moment. Because of him, I was able to become the proud owner of an apartment in Bangalore. Even to this day, whenever I call him, he readily agrees to all my requests. I could readily recommend him to anyone. Mr. Sajjad is a good person with integrity and honesty. I wish him all the best in all his endeavours.”</blockquote>
                     <figcaption class="testimonial-author">
-                        <span class="author-avatar" aria-hidden="true">RM</span>
-                        <span class="author-info"><strong class="author-name">Rohan Murthy</strong><span class="author-title">Asset Investor, UK</span></span>
+                        <span class="author-avatar" aria-hidden="true">JT</span>
+                        <span class="author-info"><strong class="author-name">Dr. Jayan Thomas</strong><span class="author-title">Kannur, Kerala</span></span>
                     </figcaption>
-                    <span class="testimonial-tag">NRI property management</span>
+                    <span class="testimonial-tag">Bought in St Johns Wood</span>
                 </figure>
+            </div>
+                </div>
+                <div class="t-controls">
+                    <button type="button" class="t-btn t-prev" id="js-t-prev" aria-label="Previous testimonial"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <div class="t-dots" id="js-t-dots" role="group" aria-label="Choose testimonial"></div>
+                    <span class="t-count" id="js-t-count" aria-hidden="true"></span>
+                    <button type="button" class="t-btn t-next" id="js-t-next" aria-label="Next testimonial"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
             </div>
         </div>
     </section>
@@ -524,7 +563,7 @@
             <div class="sell-intro">
                 <p class="kicker kicker--light">For property owners</p>
                 <h2 class="section-title">List your property in five short steps</h2>
-                <p class="sell-lede">Sell, rent out or lease. Sajjad reviews every listing personally and calls you to agree price and next steps.</p>
+                <p class="sell-lede">Sell or rent out. Sajjad reviews every listing personally and calls you to agree price and next steps.</p>
 
                 <div class="owner-checklist">
                     <h3>Good to have handy</h3>
@@ -575,8 +614,8 @@
                     <!-- STEP 1: Property type -->
                     <div class="wizard-panel active" data-step="1">
                         <div class="wizard-panel-header">
-                            <h3 class="wizard-panel-title">What are you listing?</h3>
-                            <p class="wizard-panel-subtitle">Choose the transaction and property type.</p>
+                            <h3 class="wizard-panel-title">What would you like to do?</h3>
+                            <p class="wizard-panel-subtitle">Choose whether you want to sell or rent out your property.</p>
                         </div>
                         <fieldset class="wizard-field-group">
                             <legend class="wizard-field-label">I want to</legend>
@@ -589,12 +628,16 @@
                                     <input type="radio" name="wiz-transaction" value="Rent">
                                     <span class="option-card-content">Rent out</span>
                                 </label>
-                                <label class="option-card">
-                                    <input type="radio" name="wiz-transaction" value="Lease">
-                                    <span class="option-card-content">Lease</span>
-                                </label>
                             </div>
                         </fieldset>
+                    </div>
+
+                    <!-- STEP 2: Property details -->
+                    <div class="wizard-panel" data-step="2">
+                        <div class="wizard-panel-header">
+                            <h3 class="wizard-panel-title">Property details</h3>
+                            <p class="wizard-panel-subtitle">The basics buyers and tenants ask about first.</p>
+                        </div>
                         <fieldset class="wizard-field-group">
                             <legend class="wizard-field-label">Property category</legend>
                             <div class="option-card-group">
@@ -612,14 +655,6 @@
                                 </label>
                             </div>
                         </fieldset>
-                    </div>
-
-                    <!-- STEP 2: Property details -->
-                    <div class="wizard-panel" data-step="2">
-                        <div class="wizard-panel-header">
-                            <h3 class="wizard-panel-title">Property details</h3>
-                            <p class="wizard-panel-subtitle">The basics buyers and tenants ask about first.</p>
-                        </div>
                         <div class="wizard-grid-2">
                             <div class="form-group">
                                 <label for="wiz-property-name">Property / project name</label>
@@ -627,7 +662,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="wiz-location">Location</label>
-                                <input type="text" id="wiz-location" required placeholder="e.g. Indiranagar, Bangalore">
+                                <input type="text" id="wiz-location" autocomplete="off" required placeholder="e.g. Indiranagar, Bangalore">
                             </div>
                         </div>
                         <div class="wizard-grid-3" id="js-residential-fields">
@@ -827,8 +862,8 @@
                 </div>
                 <ul class="direct-details">
                     <li><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:sajjad@corporateestateavenue.com">sajjad@corporateestateavenue.com</a></li>
-                    <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span>No. 5, 9th A Main, BTM Layout 1st Stage, Bangalore &ndash; 560029</span></li>
-                    <li><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+919886811922">+91 98868 11922</a></li>
+                    <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Main office:</strong> #7, Ground Floor, 17th Cross, Muneshwara Nagar, HSR Layout, Sector-7, Bangalore &ndash; 560102</span></li>
+                    <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Branch office:</strong> #63, 5th Cross, Malleswaram, Bangalore &ndash; 560003</span></li>
                 </ul>
             </aside>
 
@@ -868,24 +903,24 @@
                     </div>
 
                     <div class="enq-step" role="group" aria-labelledby="enq-g2">
-                        <h4 class="enq-step-title" id="enq-g2"><span class="enq-step-num">3</span>Preferred property type <span class="optional">(select all that apply)</span></h4>
+                        <h4 class="enq-step-title" id="enq-g2"><span class="enq-step-num">3</span>Preferred property type <span class="optional">(select one)</span></h4>
                         <div class="choice-grid choice-grid--3">
-                            <label class="choice"><input type="checkbox" name="enq-type" value="Flat"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Flat</span></label>
-                            <label class="choice"><input type="checkbox" name="enq-type" value="Penthouse"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Penthouse</span></label>
-                            <label class="choice"><input type="checkbox" name="enq-type" value="Villa"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Villa</span></label>
-                            <label class="choice"><input type="checkbox" name="enq-type" value="Independent House"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Independent House</span></label>
-                            <label class="choice"><input type="checkbox" name="enq-type" value="Row House"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Row House</span></label>
-                            <label class="choice"><input type="checkbox" name="enq-type" value="Plot / Land"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Plot / Land</span></label>
+                            <label class="choice"><input type="radio" name="enq-type" value="Flat"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Flat</span></label>
+                            <label class="choice"><input type="radio" name="enq-type" value="Penthouse"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Penthouse</span></label>
+                            <label class="choice"><input type="radio" name="enq-type" value="Villa"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Villa</span></label>
+                            <label class="choice"><input type="radio" name="enq-type" value="Independent House"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Independent House</span></label>
+                            <label class="choice"><input type="radio" name="enq-type" value="Row House"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Row House</span></label>
+                            <label class="choice"><input type="radio" name="enq-type" value="Plot / Land"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>Plot / Land</span></label>
                         </div>
                     </div>
 
                     <div class="enq-step" role="group" aria-labelledby="enq-g3">
-                        <h4 class="enq-step-title" id="enq-g3"><span class="enq-step-num">4</span>Preferred configuration <span class="optional">(select all that apply)</span></h4>
+                        <h4 class="enq-step-title" id="enq-g3"><span class="enq-step-num">4</span>Preferred configuration <span class="optional">(select one)</span></h4>
                         <div class="choice-grid choice-grid--4">
-                            <label class="choice"><input type="checkbox" name="enq-config" value="2 BHK"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>2 BHK</span></label>
-                            <label class="choice"><input type="checkbox" name="enq-config" value="3 BHK"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>3 BHK</span></label>
-                            <label class="choice"><input type="checkbox" name="enq-config" value="4 BHK"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>4 BHK</span></label>
-                            <label class="choice"><input type="checkbox" name="enq-config" value="5 BHK or Above"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>5 BHK or Above</span></label>
+                            <label class="choice"><input type="radio" name="enq-config" value="2 BHK"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>2 BHK</span></label>
+                            <label class="choice"><input type="radio" name="enq-config" value="3 BHK"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>3 BHK</span></label>
+                            <label class="choice"><input type="radio" name="enq-config" value="4 BHK"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>4 BHK</span></label>
+                            <label class="choice"><input type="radio" name="enq-config" value="5 BHK or Above"><span class="choice-box"><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>5 BHK or Above</span></label>
                         </div>
                     </div>
 
@@ -893,8 +928,9 @@
                         <h4 class="enq-step-title"><span class="enq-step-num">5</span>Additional requirements</h4>
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="enq-location">Preferred location / area</label>
-                                <input type="text" id="enq-location" placeholder="e.g. Koramangala, HSR Layout">
+                                <label for="js-area-search">Preferred locations / areas <span class="optional">(type to search, add several)</span></label>
+                                <div class="area-picker" id="js-area-picker" data-placeholder="Start typing an area, e.g. Kora"></div>
+                                <input type="hidden" id="enq-location">
                             </div>
                             <div class="form-group">
                                 <label for="enq-budget">Approximate budget</label>
@@ -929,14 +965,14 @@
                 <a href="#home" class="logo logo--light" aria-label="Corporate Estate Avenue, home">
                     <img src="logo-white-360.webp" alt="Corporate Estate Avenue" class="logo-img logo-img--footer" width="360" height="184">
                 </a>
-                <p>Founder-led property consultancy in BTM Layout, Bangalore. Buy, sell, rent and manage with one accountable adviser.</p>
+                <p>Founder-led property consultancy in HSR Layout, Bangalore. Buy, sell, rent and manage with one accountable adviser.</p>
             </div>
             <div class="footer-col">
                 <h3>Property</h3>
                 <ul>
-                    <li><a href="#buy-property">Buy</a></li>
+                    <li hidden data-needs-listings="sale"><a href="#buy-property">Buy</a></li>
                     <li><a href="#sell-property">Sell</a></li>
-                    <li><a href="#rent-property">Rent</a></li>
+                    <li hidden data-needs-listings="rent"><a href="#rent-property">Rent</a></li>
                     <li><a href="#services">Property management</a></li>
                     <li><a href="#" class="trigger-upload">List a property</a></li>
                 </ul>
@@ -954,12 +990,11 @@
                 <h3>Contact</h3>
                 <ul>
                     <li><a href="tel:+919880011922">+91 98800 11922</a></li>
-                    <li><a href="tel:+919886811922">+91 98868 11922</a></li>
                     <li><a href="mailto:sajjad@corporateestateavenue.com">sajjad@corporateestateavenue.com</a></li>
-                    <li>No. 5, 9th A Main, BTM Layout 1st Stage, Bangalore &ndash; 560029</li>
+                    <li><strong>Main office:</strong> #7, Ground Floor, 17th Cross, Muneshwara Nagar, HSR Layout, Sector-7, Bangalore &ndash; 560102</li>
+                    <li><strong>Branch office:</strong> #63, 5th Cross, Malleswaram, Bangalore &ndash; 560003</li>
                     <li class="footer-social">
                         <a href="https://wa.me/919880011922" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-                        <a href="https://instagram.com/corporateestateavenue" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-insta"/></svg></a>
                     </li>
                 </ul>
             </div>
@@ -1014,7 +1049,6 @@
                         <select id="uploader-listing-type" required>
                             <option value="Sale">Sell</option>
                             <option value="Rent">Rent out</option>
-                            <option value="Lease">Lease</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1034,7 +1068,7 @@
                     </div>
                     <div class="form-group">
                         <label for="property-location">Location</label>
-                        <input type="text" id="property-location" required placeholder="e.g. BTM Layout, Bangalore">
+                        <input type="text" id="property-location" autocomplete="off" required placeholder="e.g. BTM Layout, Bangalore">
                     </div>
                     <div class="form-group">
                         <label for="property-bhk">BHK / area</label>

@@ -269,13 +269,17 @@ app.post('/api/upload', publicLimiter, upload, async (req, res) => {
 // Strip a leading BOM (﻿) — some tools/editors inject one into env values.
 const BOM = String.fromCharCode(0xFEFF);
 const stripBOM = (s) => (typeof s === 'string' ? (s.startsWith(BOM) ? s.slice(1) : s).trim() : s);
-const ADMIN_USER = stripBOM(process.env.ADMIN_USER);
+// Sign in with ADMIN_EMAIL + ADMIN_PASS. (ADMIN_USER is still read as a fallback for the email,
+// so an existing deployment keeps working until ADMIN_EMAIL is added.)
+const ADMIN_EMAIL = (stripBOM(process.env.ADMIN_EMAIL) || stripBOM(process.env.ADMIN_USER) || '').toLowerCase();
 const ADMIN_PASS = stripBOM(process.env.ADMIN_PASS);
-const ADMIN_TOKEN_SECRET = stripBOM(process.env.ADMIN_TOKEN);
-const adminConfigured = !!(ADMIN_USER && ADMIN_PASS && ADMIN_TOKEN_SECRET);
+const adminConfigured = !!(ADMIN_EMAIL && ADMIN_PASS);
 if (!adminConfigured) {
-    console.warn('ADMIN_USER / ADMIN_PASS / ADMIN_TOKEN are not all set: admin login is disabled.');
+    console.warn('ADMIN_EMAIL / ADMIN_PASS are not both set: admin login is disabled.');
 }
+// Session tokens are signed with a key derived from the email + password (no separate secret to
+// manage). Changing the password signs everyone out.
+const ADMIN_TOKEN_SECRET = adminConfigured ? crypto.createHash('sha256').update('cea-admin-session|' + ADMIN_EMAIL + '|' + ADMIN_PASS).digest('hex') : '';
 
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
 const sign = (payload) => crypto.createHmac('sha256', ADMIN_TOKEN_SECRET).update(payload).digest('base64url');
@@ -320,14 +324,16 @@ app.post('/api/admin/login', loginLimiter, (req, res) => {
     if (!adminConfigured) {
         return res.status(503).json({ success: false, message: 'Admin login is not configured.' });
     }
-    const { username, password } = req.body;
+    const body = req.body || {};
+    const email = String(body.email ?? body.username ?? '').trim().toLowerCase();
+    const password = body.password;
     // Evaluate both comparisons so timing doesn't reveal which field was wrong
-    const userOk = safeEqual(username ?? '', ADMIN_USER);
+    const userOk = safeEqual(email, ADMIN_EMAIL);
     const passOk = safeEqual(password ?? '', ADMIN_PASS);
     if (userOk && passOk) {
         res.json({ success: true, token: issueToken() });
     } else {
-        res.status(401).json({ success: false, message: 'Invalid username or password.' });
+        res.status(401).json({ success: false, message: 'Invalid email or password.' });
     }
 });
 
@@ -612,6 +618,62 @@ app.delete('/api/admin/properties/:id', authenticateAdmin, validId, async (req, 
         } else {
             res.status(404).json({ success: false, message: 'Property not found.' });
         }
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server error.' });
+    }
+});
+
+// ---------------------------------------------------------------- Testimonials
+// Public feed: published testimonials only. The site falls back to its built-in ones when empty/unavailable.
+app.get('/api/testimonials', async (req, res) => {
+    try {
+        const rows = await dbHelpers.getTestimonials(true);
+        res.set('Cache-Control', 'public, max-age=60');
+        res.json({ success: true, data: rows.map((t) => ({ id: t.id, name: t.name, title: t.title, tag: t.tag, quote: t.quote, rating: t.rating })) });
+    } catch (error) {
+        res.json({ success: true, data: [] });
+    }
+});
+
+app.get('/api/admin/testimonials', authenticateAdmin, async (req, res) => {
+    try {
+        res.json({ success: true, data: await dbHelpers.getTestimonials(false) });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Could not load testimonials. Has the testimonials table been created (see schema.sql)?' });
+    }
+});
+
+app.post('/api/admin/testimonials', authenticateAdmin, async (req, res) => {
+    try {
+        const b = req.body || {};
+        const name = str(b.name, 120);
+        const quote = str(b.quote, 3000);
+        if (!name || !quote) return res.status(400).json({ success: false, message: 'Name and testimonial text are required.' });
+        const rating = Math.min(5, Math.max(1, parseInt(b.rating, 10) || 5));
+        const id = await dbHelpers.saveTestimonial({ name, quote, rating, title: str(b.title, 160), tag: str(b.tag, 80), published: b.published !== false });
+        res.json({ success: true, id });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Could not save the testimonial. Has the testimonials table been created (see schema.sql)?' });
+    }
+});
+
+app.patch('/api/admin/testimonials/:id', authenticateAdmin, validId, async (req, res) => {
+    try {
+        await dbHelpers.setTestimonialPublished(req.params.id, !!(req.body && req.body.published));
+        res.json({ success: true });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server error.' });
+    }
+});
+
+app.delete('/api/admin/testimonials/:id', authenticateAdmin, validId, async (req, res) => {
+    try {
+        await dbHelpers.deleteTestimonial(req.params.id);
+        res.json({ success: true });
     } catch (error) {
         console.error(error);
         res.status(500).json({ success: false, message: 'Server error.' });

@@ -341,11 +341,11 @@
         <h1>Corporate Estate Avenue</h1>
         <p class="sub">Admin console. Authorised staff only.</p>
         <div class="stack">
-            <label class="field">Username<input type="text" id="username" required autocomplete="username" placeholder="Username"></label>
+            <label class="field">Email<input type="text" inputmode="email" id="username" required autocomplete="username" placeholder="Email" autocapitalize="off" spellcheck="false"></label>
             <label class="field">Password<input type="password" id="password" required autocomplete="current-password" placeholder="Password"></label>
             <button type="submit" class="btn btn-primary" id="js-login-btn">Sign in</button>
         </div>
-        <div class="login-error" id="js-login-error">That username or password is not correct.</div>
+        <div class="login-error" id="js-login-error">That email or password is not correct.</div>
     </form>
 </div>
 
@@ -369,6 +369,7 @@
         <button class="tab active" data-tab="overview" type="button">Overview</button>
         <button class="tab" data-tab="enquiries" type="button">Enquiries <span class="badge" id="js-badge-enq" hidden>0</span></button>
         <button class="tab" data-tab="listings" type="button">Listings <span class="badge" id="js-badge-list" hidden>0</span></button>
+        <button class="tab" data-tab="testimonials" type="button">Testimonials</button>
         <button class="tab" data-tab="analytics" type="button">Analytics</button>
         <button class="tab" data-tab="system" type="button">System &amp; tools</button>
     </nav>
@@ -450,6 +451,29 @@
         </div>
     </section>
 
+        <!-- ---------- Testimonials ---------- -->
+    <section class="tab-panel" id="tab-testimonials">
+        <div class="panel box">
+            <h2>Add a testimonial</h2>
+            <p class="hint" style="margin-bottom:.8rem">Once at least one testimonial is showing, the website displays these instead of its built-in ones.</p>
+            <form id="t-form" class="stack">
+                <div class="grid-2"><label class="field">Client name *<input type="text" id="t-name" required maxlength="120" placeholder="e.g. Suresh Menon"></label>
+                <label class="field">Location / role<input type="text" id="t-title" maxlength="160" placeholder="e.g. Kochi"></label></div>
+                <div class="grid-2"><label class="field">Short tag<input type="text" id="t-tag" maxlength="80" placeholder="e.g. Sold in St Johns Wood"></label>
+                <label class="field">Rating<select id="t-rating"><option value="5" selected>5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option></select></label></div>
+                <label class="field">Testimonial *<textarea id="t-quote" rows="5" required maxlength="3000" placeholder="Paste the client's feedback here"></textarea></label>
+                <div><button type="submit" class="btn btn-primary" id="t-submit">Add testimonial</button></div>
+            </form>
+        </div>
+        <div class="panel table-wrap" style="margin-top:1rem">
+            <table style="min-width:0">
+                <thead><tr><th>Client</th><th>Testimonial</th><th>Status</th><th></th></tr></thead>
+                <tbody id="t-body"></tbody>
+            </table>
+            <p class="empty-note" id="t-empty" hidden style="padding:1rem">No testimonials yet. The website shows its built-in testimonials until you add one here.</p>
+        </div>
+    </section>
+
     <!-- ---------- Analytics ---------- -->
     <section class="tab-panel" id="tab-analytics">
         <div class="panel toolbar" style="margin-bottom:1rem">
@@ -493,7 +517,7 @@
                     <a class="btn" href="/" target="_blank" rel="noopener">Public website</a>
                     <a class="btn" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>
                     <a class="btn" href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>
-                    <a class="btn" href="https://supabase.com/dashboard/project/mknelxopkhzdsgmznseo" target="_blank" rel="noopener">Supabase dashboard (database &amp; storage)</a>
+                    <a class="btn" href="https://supabase.com/dashboard/project/kxpzerxwtwduwmpagnig" target="_blank" rel="noopener">Supabase dashboard (database &amp; storage)</a>
                 </div>
             </div>
         </div>
